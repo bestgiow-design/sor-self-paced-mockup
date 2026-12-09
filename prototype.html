@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <!-- 版本資訊
-     版本：v5.7.0
+     版本：v5.8.0
      日期：2026-12-03
      變更：
-       v5.7.0  2026-12-03  首頁拿掉最下面「目前單元（第 N 單元）· 全部 254 · 已完成 N」那排，單元數字只留上方「第 N / 254 單元」（Hugo 12/3 LINE）
+       v5.8.0  2026-12-09  網址加 #頁面代號（例：#p-home）可直接打開那一頁，給測試清單每一項連過來看。
+      v5.7.0  2026-12-03  首頁拿掉最下面「目前單元（第 N 單元）· 全部 254 · 已完成 N」那排，單元數字只留上方「第 N / 254 單元」（Hugo 12/3 LINE）
        v5.6.0  2026-11-18  Hugo 11/17 十二題定案：
                            · 承諾書第一次七天預設全部休息；預計完課用剩下的單元數算
                            · 單元完成：「繼續下一單元」直接進新單元的影片，「今天到這，下次見」回首頁，兩個都會前進
@@ -867,7 +868,7 @@
 </head>
 <body>
   <div class="toolbar">
-    <h1>自學模組 · 互動原型</h1><style>.verbadge{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.22);color:inherit;vertical-align:middle;margin-left:8px;letter-spacing:.02em}</style><span class="verbadge">v5.7.0 · 一階</span>
+    <h1>自學模組 · 互動原型</h1><style>.verbadge{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.22);color:inherit;vertical-align:middle;margin-left:8px;letter-spacing:.02em}</style><span class="verbadge">v5.8.0 · 一階</span>
     <div class="seg" id="roleSeg"><button class="on" onclick="setRole('child')">孩子端</button><button onclick="setRole('parent')">家長端</button></div>
     <div class="seg" id="devSeg">
       <button class="on" onclick="setDevice('tablet')">平板</button>
@@ -2064,6 +2065,13 @@ var PIC={CHECK:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZD
     if(!state.ledger.length){box.innerHTML='<div style="padding:16px;text-align:center;color:#9a9a9a">還沒有金幣紀錄。</div>';return;}
     box.innerHTML=state.ledger.map(function(e){return '<div class="coinrow">'+e.l+'<span class="d">'+e.t+'</span><span class="amt'+(e.a<0?' neg':'')+'">'+(e.a<0?'':'+')+e.a.toLocaleString()+'</span></div>';}).join('');
   };
+  /* v5.8.0：網址帶 #頁面代號 直接打開那一頁（測試清單用），代號同跳頁選單的 value */
+  function hashJump(){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(h && document.querySelector('#jump option[value="'+h+'"]')) jumpTo(h);
+  }
+  window.addEventListener('hashchange',hashJump);
+  setTimeout(hashJump,0);
 })();
 </script>
 </body>
